@@ -1,0 +1,547 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Computação Quântica & Bio-computação</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;600;700&family=Roboto:wght@300;400;700&display=swap');
+
+        :root {
+            --cor-primaria: #1a2a3a; /* Azul escuro */
+            --cor-secundaria: #3b5998; /* Azul um pouco mais claro */
+            --cor-destaque: #6dd5ed; /* Azul ciano vibrante */
+            --cor-texto: #e0e0e0; /* Cinza claro para texto */
+            --cor-fundo-card: #2c3e50; /* Azul petróleo para cards */
+            --cor-fundo-gradiente-1: #0f2027; /* Preto azulado */
+            --cor-fundo-gradiente-2: #203a43; /* Azul escuro */
+            --cor-fundo-gradiente-3: #2c5364; /* Azul mais claro */
+        }
+
+        body {
+            font-family: 'Montserrat', sans-serif;
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            background: linear-gradient(135deg, var(--cor-fundo-gradiente-1) 0%, var(--cor-fundo-gradiente-2) 50%, var(--cor-fundo-gradiente-3) 100%);
+            color: var(--cor-texto);
+            line-height: 1.6;
+        }
+
+        header {
+            background-color: var(--cor-primaria);
+            padding: 20px 0;
+            text-align: center;
+            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.3);
+        }
+
+        header .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 0 20px;
+        }
+
+        header h1 {
+            margin: 0;
+            color: var(--cor-destaque);
+            font-size: 2.2em;
+            font-weight: 700;
+        }
+
+        nav ul {
+            list-style: none;
+            margin: 0;
+            padding: 0;
+            display: flex;
+        }
+
+        nav ul li {
+            margin-left: 30px;
+        }
+
+        nav ul li a {
+            color: var(--cor-texto);
+            text-decoration: none;
+            font-weight: 600;
+            font-size: 1.1em;
+            transition: color 0.3s ease;
+        }
+
+        nav ul li a:hover {
+            color: var(--cor-destaque);
+        }
+
+        /* Seção de Boas-Vindas */
+        .hero {
+            position: relative;
+            height: 600px; /* Altura ajustada */
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            overflow: hidden;
+            background: url('https://files.catbox.moe/k3i53q.png') no-repeat center center/cover; /* Imagem de fundo Quântica */
+            background-attachment: fixed; /* Efeito parallax */
+            box-shadow: inset 0 -100px 100px rgba(0, 0, 0, 0.5), inset 0 100px 100px rgba(0, 0, 0, 0.5); /* Sombra interna para destaque */
+        }
+
+        .hero::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(rgba(0,0,0,0.6), rgba(0,0,0,0.8)); /* Overlay para legibilidade */
+        }
+
+        .hero-content {
+            position: relative;
+            z-index: 2;
+            max-width: 800px;
+            padding: 20px;
+        }
+
+        .hero h2 {
+            font-size: 3.5em;
+            color: var(--cor-destaque);
+            margin-bottom: 20px;
+            text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.7);
+        }
+
+        .hero p {
+            font-size: 1.4em;
+            color: var(--cor-texto);
+            margin-bottom: 40px;
+            font-weight: 300;
+        }
+
+        .btn {
+            background-color: var(--cor-destaque);
+            color: var(--cor-primaria);
+            padding: 15px 30px;
+            text-decoration: none;
+            border-radius: 8px;
+            font-weight: 700;
+            font-size: 1.1em;
+            transition: background-color 0.3s ease, transform 0.3s ease;
+            box-shadow: 0 4px 10px rgba(0, 255, 255, 0.3);
+        }
+
+        .btn:hover {
+            background-color: #5bc0de;
+            transform: translateY(-3px);
+            box-shadow: 0 6px 15px rgba(0, 255, 255, 0.5);
+        }
+
+        /* Seções de Conteúdo */
+        .content-section {
+            padding: 60px 20px;
+            max-width: 1200px;
+            margin: 0 auto;
+            text-align: center;
+        }
+
+        .content-section h2 {
+            font-size: 2.8em;
+            color: var(--cor-destaque);
+            margin-bottom: 40px;
+            border-bottom: 3px solid var(--cor-secundaria);
+            display: inline-block;
+            padding-bottom: 10px;
+            position: relative;
+        }
+
+        .content-section h2::after {
+            content: '';
+            display: block;
+            width: 50px;
+            height: 5px;
+            background-color: var(--cor-destaque);
+            position: absolute;
+            bottom: -8px;
+            left: 50%;
+            transform: translateX(-50%);
+            border-radius: 5px;
+        }
+
+        .section-intro {
+            font-size: 1.2em;
+            margin-bottom: 50px;
+            color: var(--cor-texto);
+            max-width: 900px;
+            margin: 0 auto 50px auto;
+        }
+
+        .cards-container {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 30px;
+            margin-top: 50px;
+        }
+
+        .card {
+            background-color: var(--cor-fundo-card);
+            border-radius: 12px;
+            box-shadow: 0 8px 16px rgba(0, 0, 0, 0.4);
+            padding: 30px;
+            max-width: 380px;
+            text-align: left;
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+            position: relative;
+            overflow: hidden;
+            border: 1px solid rgba(109, 213, 237, 0.3);
+        }
+
+        .card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 12px 25px rgba(0, 255, 255, 0.4);
+        }
+
+        .card h3 {
+            color: var(--cor-destaque);
+            font-size: 1.8em;
+            margin-bottom: 15px;
+            text-align: center;
+        }
+
+        .card p {
+            color: var(--cor-texto);
+            font-size: 1.05em;
+            margin-bottom: 20px;
+        }
+
+        .card .icon {
+            font-size: 3.5em;
+            color: var(--cor-destaque);
+            margin-bottom: 20px;
+            text-align: center;
+            display: block;
+        }
+
+        .card img {
+            max-width: 100%;
+            height: auto;
+            border-radius: 8px;
+            margin-top: 20px;
+            box-shadow: 0 4px 10px rgba(0, 0, 0, 0.3);
+        }
+
+        /* Seção Galeria */
+        .gallery-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 20px;
+            margin-top: 50px;
+        }
+
+        .gallery-item {
+            background-color: var(--cor-fundo-card);
+            border-radius: 12px;
+            overflow: hidden;
+            box-shadow: 0 8px 16px rgba(0, 0, 0, 0.4);
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+
+        .gallery-item:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 12px 25px rgba(0, 255, 255, 0.4);
+        }
+
+        .gallery-item img {
+            width: 100%;
+            height: 250px;
+            object-fit: cover;
+            display: block;
+            border-bottom: 1px solid rgba(109, 213, 237, 0.2);
+        }
+
+        .gallery-item .caption {
+            padding: 15px;
+            color: var(--cor-texto);
+            font-weight: 400;
+            font-size: 0.95em;
+        }
+
+        /* Seção Contato */
+        .contact-form {
+            background-color: var(--cor-fundo-card);
+            border-radius: 12px;
+            box-shadow: 0 8px 16px rgba(0, 0, 0, 0.4);
+            padding: 40px;
+            max-width: 700px;
+            margin: 50px auto;
+            text-align: left;
+            border: 1px solid rgba(109, 213, 237, 0.3);
+        }
+
+        .contact-form label {
+            display: block;
+            margin-bottom: 8px;
+            font-weight: 600;
+            color: var(--cor-destaque);
+        }
+
+        .contact-form input,
+        .contact-form textarea {
+            width: calc(100% - 20px);
+            padding: 12px;
+            margin-bottom: 20px;
+            border: 1px solid var(--cor-secundaria);
+            border-radius: 6px;
+            background-color: var(--cor-primaria);
+            color: var(--cor-texto);
+            font-family: 'Roboto', sans-serif;
+            font-size: 1em;
+        }
+
+        .contact-form input:focus,
+        .contact-form textarea:focus {
+            outline: none;
+            border-color: var(--cor-destaque);
+            box-shadow: 0 0 8px rgba(109, 213, 237, 0.5);
+        }
+
+        .contact-form textarea {
+            resize: vertical;
+            min-height: 120px;
+        }
+
+        .contact-form button {
+            background-color: var(--cor-destaque);
+            color: var(--cor-primaria);
+            padding: 15px 30px;
+            border: none;
+            border-radius: 8px;
+            font-weight: 700;
+            font-size: 1.1em;
+            cursor: pointer;
+            transition: background-color 0.3s ease, transform 0.3s ease;
+            box-shadow: 0 4px 10px rgba(0, 255, 255, 0.3);
+            width: 100%;
+        }
+
+        .contact-form button:hover {
+            background-color: #5bc0de;
+            transform: translateY(-3px);
+            box-shadow: 0 6px 15px rgba(0, 255, 255, 0.5);
+        }
+
+        /* Footer */
+        footer {
+            background-color: var(--cor-primaria);
+            color: var(--cor-texto);
+            text-align: center;
+            padding: 30px 20px;
+            margin-top: 60px;
+            box-shadow: 0 -4px 8px rgba(0, 0, 0, 0.3);
+        }
+
+        .social-icons a {
+            color: var(--cor-destaque);
+            font-size: 1.8em;
+            margin: 0 15px;
+            transition: color 0.3s ease;
+        }
+
+        .social-icons a:hover {
+            color: #5bc0de;
+        }
+
+        footer p {
+            margin-top: 20px;
+            font-size: 0.9em;
+            color: #aaa;
+        }
+
+        /* Responsividade */
+        @media (max-width: 768px) {
+            header .container {
+                flex-direction: column;
+            }
+            nav ul {
+                margin-top: 20px;
+                flex-direction: column;
+                align-items: center;
+            }
+            nav ul li {
+                margin: 10px 0;
+            }
+            .hero h2 {
+                font-size: 2.5em;
+            }
+            .hero p {
+                font-size: 1.1em;
+            }
+            .content-section h2 {
+                font-size: 2em;
+            }
+            .card {
+                max-width: 100%;
+            }
+            .gallery-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <div class="container">
+            <h1>Inovação Quântica & Bio</h1>
+            <nav>
+                <ul>
+                    <li><a href="#inicio">Início</a></li>
+                    <li><a href="#computacao-quantica">Quântica</a></li>
+                    <li><a href="#bio-computacao">Bio-computação</a></li>
+                    <li><a href="#galeria">Galeria</a></li>
+                    <li><a href="#contato">Contato</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <main>
+        <section id="inicio" class="hero">
+            <div class="hero-content">
+                <h2>O Futuro já Começou!</h2>
+                <p>Desvende os segredos da Computação Quântica e Bio-computação, tecnologias que estão redefinindo os limites da ciência e da engenharia.</p>
+                <a href="#computacao-quantica" class="btn">Quero Explorar!</a>
+            </div>
+        </section>
+
+        <section id="computacao-quantica" class="content-section">
+            <h2><i class="fas fa-atom"></i> Computação Quântica</h2>
+            <p class="section-intro">Explore como a mecânica quântica está sendo usada para construir computadores com capacidades sem precedentes, revolucionando diversos setores.</p>
+
+            <div class="cards-container">
+                <div class="card">
+                    <span class="icon"><i class="fas fa-cogs"></i></span>
+                    <h3>O que é?</h3>
+                    <p>A Computação Quântica utiliza princípios da mecânica quântica, como superposição e emaranhamento, para processar informações de forma exponencialmente mais rápida que computadores clássicos.</p>
+                    <p>Ao invés de bits (0 ou 1), usa <strong>qubits</strong> que podem ser 0, 1, ou ambos ao mesmo tempo, permitindo cálculos complexos em paralelo.</p>
+                    <img src="https://st5.depositphotos.com/18433260/69195/i/450/depositphotos_691958210-stock-photo-quantum-computing-concept-inscription-processor.jpg" alt="Processador Quântico">
+                </div>
+                <div class="card">
+                    <span class="icon"><i class="fas fa-rocket"></i></span>
+                    <h3>Aplicações Revolucionárias</h3>
+                    <p>Com um potencial transformador, a Computação Quântica promete impactar áreas como:</p>
+                    <ul>
+                        <li><i class="fas fa-chart-line"></i> <strong>Finanças:</strong> Otimização de investimentos e detecção de fraudes.</li>
+                        <li><i class="fas fa-medkit"></i> <strong>Saúde:</strong> Desenvolvimento de novos medicamentos e tratamentos personalizados.</li>
+                        <li><i class="fas fa-lock"></i> <strong>Cibersegurança:</strong> Quebra e criação de criptografias avançadas.</li>
+                        <li><i class="fas fa-seedling"></i> <strong>Agricultura:</strong> Detecção precoce de doenças em culturas e otimização do zoneamento agrícola.</li>
+                    </ul>
+                    <img src="https://www.shutterstock.com/image-photo/quantum-computing-concept-revolutionizing-information-260nw-2559625137.jpg" alt="Aplicações de Computação Quântica">
+                </div>
+                <div class="card">
+                    <span class="icon"><i class="fas fa-exclamation-triangle"></i></span>
+                    <h3>Desafios e Futuro</h3>
+                    <p>Apesar do enorme potencial, a computação quântica enfrenta desafios como:</p>
+                    <ul>
+                        <li><i class="fas fa-bug"></i> <strong>Decoerência:</strong> Erros causados pela instabilidade dos qubits.</li>
+                        <li><i class="fas fa-expand-alt"></i> <strong>Escalabilidade:</strong> Dificuldade em construir sistemas maiores e mais complexos.</li>
+                        <li><i class="fas fa-dollar-sign"></i> <strong>Custos Elevados:</strong> A infraestrutura é cara e exige condições extremas.</li>
+                        <li><i class="fas fa-user-graduate"></i> <strong>Mão de Obra:</strong> Grande demanda por especialistas na área.</li>
+                    </ul>
+                    <p>Grandes empresas como Google, IBM e Microsoft estão liderando os investimentos e pesquisas para superar essas barreiras.</p>
+                    <img src="https://www.shutterstock.com/image-illustration/3d-rendering-quantum-server-network-260nw-2504713419.jpg" alt="Desafios da Computação Quântica">
+                </div>
+            </div>
+        </section>
+
+        <section id="bio-computacao" class="content-section">
+            <h2><i class="fas fa-dna"></i> Bio-computação (Bioengenharia)</h2>
+            <p class="section-intro">Descubra como a engenharia se encontra com a biologia para criar soluções inovadoras para a saúde, alimentação e meio ambiente.</p>
+
+            <div class="cards-container">
+                <div class="card">
+                    <span class="icon"><i class="fas fa-microscope"></i></span>
+                    <h3>A Convergência da Vida e da Tecnologia</h3>
+                    <p>A Bioengenharia aplica princípios de engenharia à biologia para resolver problemas no mundo real. Isso inclui desde a edição genética e biologia sintética até a criação de novos materiais.</p>
+                    <p>A integração com a Inteligência Artificial está acelerando a descoberta de medicamentos e a otimização de processos biológicos.</p>
+                    <img src="https://media.istockphoto.com/id/1486628195/pt/vetorial/complicated-thin-lines-pattern-vector-psychedelic-crazy-art-abstract-background.jpg?s=612x612&w=0&k=20&c=otpmrJjPqnDgsBMJc2Vo_iPmNA1-ix2Q2smRXbiXaYE=" alt="Biotecnologia Abstrata">
+                </div>
+                <div class="card">
+                    <span class="icon"><i class="fas fa-heartbeat"></i></span>
+                    <h3>Inovações e Aplicações</h3>
+                    <p>A bio-computação está na vanguarda de desenvolvimentos como:</p>
+                    <ul>
+                        <li><i class="fas fa-print"></i> <strong>Biomateriais e Bioprinting 3D:</strong> Criação de órgãos e tecidos em laboratório.</li>
+                        <li><i class="fas fa-capsules"></i> <strong>Descoberta de Medicamentos:</strong> Otimização de processos com IA para novos fármacos.</li>
+                        <li><i class="fas fa-syringe"></i> <strong>Terapias CRISPR:</strong> Tratamento de doenças genéticas através da edição do DNA.</li>
+                        <li><i class="fas fa-lightbulb"></i> <strong>Bio-qubits:</strong> A possibilidade de emaranhamento quântico em sistemas biológicos, prometendo eficiência para computação quântica.</li>
+                    </ul>
+                    <img src="https://st3.depositphotos.com/22871478/31845/i/450/depositphotos_318455664-stock-photo-illustration-referring-new-technologies-technological.jpg" alt="Inovações em Bio-computação">
+                </div>
+                <div class="card">
+                    <span class="icon"><i class="fas fa-balance-scale"></i></span>
+                    <h3>Considerações e Oportunidades</h3>
+                    <p>Desafios importantes incluem questões éticas, regulatórias e a necessidade de comprovar a eficácia em larga escala.</p>
+                    <p>No entanto, a bioengenharia oferece oportunidades sem precedentes para:</p>
+                    <ul>
+                        <li><i class="fas fa-leaf"></i> <strong>Sustentabilidade:</strong> Soluções mais ecológicas para a produção de alimentos e energia.</li>
+                        <li><i class="fas fa-user-md"></i> <strong>Medicina Personalizada:</strong> Tratamentos sob medida para cada paciente.</li>
+                        <li><i class="fas fa-dna"></i> <strong>Compreensão da Vida:</strong> Desvendando mistérios biológicos para o avanço da ciência.</li>
+                    </ul>
+                    <img src="https://media.istockphoto.com/id/2084953044/pt/foto/neural-network-nodes-deep-learning-artificial-intelligence-machine-learning-model.jpg?s=612x612&w=0&k=20&c=ZNcoJE1xTPO8oQic1H9tp9Txh3v_2aTClPJCp-NilEo=" alt="Oportunidades em Bioengenharia">
+                </div>
+            </div>
+        </section>
+
+        <section id="galeria" class="content-section">
+            <h2><i class="fas fa-images"></i> Galeria de Imagens</h2>
+            <p class="section-intro">Visualizações inspiradoras que ilustram o universo da computação quântica e bio-computação.</p>
+            <div class="gallery-grid">
+                <div class="gallery-item">
+                    <img src="https://www.inovacaotecnologica.com.br/imagens/010165171218-entrelacamento-quantico-biologico-1.jpg" alt="Mecânica quântica em sistema biológico">
+                    <div class="caption">Mecânica quântica em sistema biológico.</div>
+                </div>
+                <div class="gallery-item">
+                    <img src="https://media.istockphoto.com/id/2166558808/pt/vetorial/dna-test-big-genomic-data-visualization-on-blue-background.jpg?s=612x612&w=0&k=20&c=wTCesJac342W8Hyxg1gq4jCQCFtaIdiUZ0lpMQqux4I=" alt="Visualização de Dados Genômicos">
+                    <div class="caption">Visualização de dados genômicos e teste de DNA.</div>
+                </div>
+                <div class="gallery-item">
+                    <img src="https://files.tecnoblog.net/wp-content/uploads/2025/06/growtika-Am6pBe2FpJw-unsplash-1060x596.jpg" alt="Computação Quântica Tendências">
+                    <div class="caption">Representação da Computação Quântica e suas tendências.</div>
+                </div>
+                <div class="gallery-item">
+                    <img src="https://files.catbox.moe/k3i53q.png" alt="Conceito de Rede Quântica">
+                    <div class="caption">Visão artística de uma rede de computação quântica.</div>
+                </div>
+            </div>
+        </section>
+
+        <section id="contato" class="content-section">
+            <h2><i class="fas fa-envelope"></i> Entre em Contato</h2>
+            <p class="section-intro">Tem perguntas, sugestões ou quer saber mais? Envie-nos uma mensagem!</p>
+            <form class="contact-form">
+                <label for="name">Nome:</label>
+                <input type="text" id="name" name="name" required>
+
+                <label for="email">Email:</label>
+                <input type="email" id="email" name="email" required>
+
+                <label for="message">Mensagem:</label>
+                <textarea id="message" name="message" required></textarea>
+
+                <button type="submit">Enviar Mensagem</button>
+            </form>
+        </section>
+    </main>
+
+    <footer>
+        <div class="social-icons">
+            <a href="#" aria-label="LinkedIn"><i class="fab fa-linkedin"></i></a>
+            <a href="#" aria-label="GitHub"><i class="fab fa-github"></i></a>
+            <a href="#" aria-label="Twitter"><i class="fab fa-twitter"></i></a>
+        </div>
+        <p>&copy; 2025 Inovação Quântica & Bio. Todos os direitos reservados. Projeto fictício sem fins comerciais.</p>
+    </footer>
+</body>
+</html>
